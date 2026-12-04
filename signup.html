@@ -69,7 +69,7 @@
       padding-right: 20px;
     }
 
-    /* Logo Styling */
+    /* Logo Styling - Clickable Link with Tighter Spacing */
     .brand-logo {
       display: flex;
       align-items: center;
@@ -77,6 +77,7 @@
       font-weight: 800;
       letter-spacing: -0.5px;
       margin-bottom: 80px;
+      text-decoration: none;
     }
 
     .magnifier-wrapper {
@@ -330,12 +331,13 @@
   <div class="main-container">
     <!-- Left Section -->
     <div class="left-section">
-      <div class="brand-logo">
+      <!-- Clickable Brand Logo -->
+      <a href="home.html" class="brand-logo">
         <div class="magnifier-wrapper">
           <div class="magnifier-lens">Re</div>
         </div>
         <span class="logo-text-white">SEARCH</span>
-      </div>
+      </a>
 
       <div class="hero-content">
         <div class="hero-tagline">RESEARCH STARTS WITH A CONNECTION</div>
@@ -359,8 +361,8 @@
         <h2 class="card-title">Sign Up</h2>
         <p class="card-subtitle">Build your personal research network.</p>
 
-        <!-- Functional Form targeting Frontpage -->
-        <form class="auth-form" id="signupForm" action="frontpage.html" method="GET">
+        <!-- Functional Form -->
+        <form class="auth-form" id="signupForm">
           <div class="field-group">
             <label for="name" class="field-label">Your name</label>
             <input 
@@ -411,7 +413,6 @@
             >
           </div>
 
-          <!-- Submit Button redirects to front page -->
           <button type="submit" class="submit-button">Create Your Account</button>
         </form>
 
@@ -423,7 +424,7 @@
   </div>
 
   <script>
-    document.getElementById('signupForm').addEventListener('submit', function(e) {
+    document.getElementById('signupForm')?.addEventListener('submit', function(e) {
       e.preventDefault();
       const userName = document.getElementById('name').value;
       if (userName) {
