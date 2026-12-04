@@ -30,7 +30,9 @@ body {
   border-radius: 30px;
   box-shadow: 0 20px 70px rgba(31, 70, 115, 0.12);
 }
-
+.container:hover{
+  scale: 1.5;
+}
 .about-re-search {
   color: #3978c3;
   font-size: 14px;
