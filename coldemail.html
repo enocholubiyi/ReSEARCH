@@ -35,7 +35,6 @@
     .form-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 24px; min-height: 38px; }
     .footer-help-text { font-size: 13.5px; color: #64748b; transition: color 0.2s; }
     .action-buttons { display: flex; gap: 12px; }
-    .btn-reset { padding: 10px 24px; background-color: #ffffff; color: #2b5cb8; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
     .btn-save { padding: 10px 24px; background-color: #244376; color: #ffffff; border: none; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
     .tags-container { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
     .tag-badge { padding: 8px 14px; background-color: #eff6ff; color: #2563eb; border: 1px solid #dbeafe; border-radius: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
@@ -103,7 +102,6 @@ Introduce yourself, share what interests you about their research, and explain h
           <div class="form-footer">
             <span class="footer-help-text" id="footerHelpText">Add your own details or use the fields on the right.</span>
             <div class="action-buttons">
-              <button type="button" class="btn-reset" id="resetBtn">Reset</button>
               <button type="submit" class="btn-save">Save template</button>
             </div>
           </div>
@@ -196,24 +194,6 @@ Introduce yourself, share what interests you about their research, and explain h
         }
       });
 
-      // 4. Reset Functionality (Clears inputs and restores default template text)
-      document.getElementById('resetBtn')?.addEventListener('click', () => {
-        templateName.value = '';
-        subject.value = '';
-        emailTextarea.value = defaultText;
-
-        if (footerHelpText) {
-          footerHelpText.textContent = '✓ Form reset to default!';
-          footerHelpText.style.color = '#2563eb';
-          footerHelpText.style.fontWeight = '600';
-
-          setTimeout(() => {
-            footerHelpText.textContent = defaultHelpText;
-            footerHelpText.style.color = '#64748b';
-            footerHelpText.style.fontWeight = '400';
-          }, 2500);
-        }
-      });
 
       // 5. Personalization Tag Badges Handler
       document.querySelectorAll('.tag-badge').forEach(btn => {
