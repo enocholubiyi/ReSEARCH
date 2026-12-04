@@ -5,490 +5,98 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cold Email Format · ReSEARCH</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      background-color: #6ea5f7;
-      color: #1e293b;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Top Navigation Bar */
-    .navbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 48px;
-      background-color: #ffffff;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
-      z-index: 10;
-    }
-
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 40px;
-    }
-
-    /* Magnifying Glass Logo with Tight Spacing */
-    .brand-logo {
-      display: inline-flex;
-      align-items: center;
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      text-decoration: none;
-    }
-
-    .magnifier-wrapper {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-right: -6px;
-    }
-
-    .magnifier-lens {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 42px;
-      height: 42px;
-      background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.95) 0%, rgba(200, 225, 255, 0.7) 70%, rgba(165, 195, 245, 0.6) 100%);
-      border: 2.5px solid #a3b8d7;
-      border-radius: 50%;
-      color: #1a222e;
-      font-size: 19px;
-      font-weight: 800;
-      z-index: 2;
-      box-shadow: inset 0 0 4px rgba(255, 255, 255, 0.9), 0 2px 4px rgba(0, 0, 0, 0.08);
-    }
-
-    .magnifier-lens::before {
-      content: '';
-      position: absolute;
-      top: 3px;
-      left: 5px;
-      width: 24px;
-      height: 12px;
-      border-radius: 50% 50% 0 0;
-      border-top: 2px solid rgba(255, 255, 255, 0.95);
-      transform: rotate(-35deg);
-      pointer-events: none;
-    }
-
-    .magnifier-wrapper::after {
-      content: '';
-      position: absolute;
-      width: 22px;
-      height: 8px;
-      background: #252d3a;
-      border-radius: 4px;
-      bottom: 1px;
-      right: -11px;
-      transform: rotate(30deg);
-      z-index: 1;
-    }
-
-    .logo-text-blue {
-      color: #2b5cb8;
-      font-weight: 800;
-      margin-left: 2px;
-      z-index: 3;
-    }
-
-    /* Main Navigation Links */
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: #2b5cb8;
-      font-size: 15px;
-      font-weight: 600;
-      transition: color 0.2s;
-    }
-
-    .nav-links a.active {
-      color: #1d3c6a;
-      font-weight: 700;
-    }
-
-    .nav-links a:hover {
-      color: #1d3c6a;
-    }
-
-    /* User Actions */
-    .user-actions {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .user-greeting {
-      font-size: 14.5px;
-      color: #64748b;
-      font-weight: 500;
-    }
-
-    .btn-about, .btn-logout {
-      padding: 10px 22px;
-      background-color: #f1f5f9;
-      color: #2b5cb8;
-      border: none;
-      border-radius: 12px;
-      font-size: 14.5px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: background-color 0.2s;
-      cursor: pointer;
-    }
-
-    .btn-about:hover, .btn-logout:hover {
-      background-color: #e2e8f0;
-    }
-
-    /* Page Main Layout Container */
-    .page-wrapper {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 36px 40px 60px 40px;
-      width: 100%;
-      flex: 1;
-    }
-
-    /* Page Title Section */
-    .page-header {
-      margin-bottom: 28px;
-      color: #1e3a8a;
-    }
-
-    .page-title {
-      font-size: 32px;
-      font-weight: 800;
-      color: #1e3a8a;
-      margin-bottom: 6px;
-    }
-
-    .page-subtitle {
-      font-size: 15.5px;
-      color: #1e3c6a;
-      opacity: 0.9;
-    }
-
-    /* Grid Layout: Left Main Card & Right Sidebar Card */
-    .editor-container {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    .card {
-      background-color: #ffffff;
-      border-radius: 24px;
-      padding: 36px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-    }
-
-    .section-title {
-      font-size: 22px;
-      font-weight: 700;
-      color: #1e293b;
-      margin-bottom: 6px;
-    }
-
-    .section-subtitle {
-      font-size: 14px;
-      color: #64748b;
-      margin-bottom: 28px;
-    }
-
-    /* Form Field Styles */
-    .form-group {
-      margin-bottom: 22px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 14px;
-      font-weight: 600;
-      color: #334155;
-      margin-bottom: 8px;
-    }
-
-    .form-input {
-      width: 100%;
-      padding: 12px 16px;
-      font-size: 14.5px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      outline: none;
-      color: #1e293b;
-      background-color: #ffffff;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .form-input::placeholder {
-      color: #94a3b8;
-    }
-
-    .form-input:focus {
-      border-color: #2563eb;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-    }
-
-    .form-textarea {
-      width: 100%;
-      min-height: 200px;
-      padding: 16px;
-      font-size: 14.5px;
-      line-height: 1.6;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 14px;
-      outline: none;
-      color: #1e293b;
-      background-color: #ffffff;
-      resize: vertical;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .form-textarea:focus {
-      border-color: #2563eb;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-    }
-
-    /* Form Footer Actions */
-    .form-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 24px;
-      padding-top: 12px;
-    }
-
-    .footer-help-text {
-      font-size: 13.5px;
-      color: #64748b;
-    }
-
-    .action-buttons {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .btn-reset {
-      padding: 10px 24px;
-      background-color: #ffffff;
-      color: #2b5cb8;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.2s;
-    }
-
-    .btn-reset:hover {
-      background-color: #f8fafc;
-    }
-
-    .btn-save {
-      padding: 10px 24px;
-      background-color: #244376;
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.2s;
-    }
-
-    .btn-save:hover {
-      background-color: #1a325a;
-    }
-
-    /* Right Sidebar Component */
-    .tags-container {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 32px;
-    }
-
-    .tag-badge {
-      display: inline-block;
-      padding: 8px 14px;
-      background-color: #eff6ff;
-      color: #2563eb;
-      border: 1px solid #dbeafe;
-      border-radius: 8px;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.2s, transform 0.1s;
-    }
-
-    .tag-badge:hover {
-      background-color: #dbeafe;
-      transform: translateY(-1px);
-    }
-
-    .divider {
-      height: 1px;
-      background-color: #e2e8f0;
-      margin-bottom: 28px;
-    }
-
-    /* Guidelines List */
-    .guidelines-header {
-      font-size: 16px;
-      font-weight: 700;
-      color: #1e293b;
-      margin-bottom: 20px;
-    }
-
-    .guideline-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .guideline-number {
-      width: 34px;
-      height: 34px;
-      background-color: #eff6ff;
-      color: #2563eb;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13.5px;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .guideline-content {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .guideline-title {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: #1e293b;
-      margin-bottom: 3px;
-    }
-
-    .guideline-desc {
-      font-size: 13px;
-      color: #64748b;
-      line-height: 1.4;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background-color: #6ea5f7; color: #1e293b; min-height: 100vh; display: flex; flex-direction: column; }
+    .navbar { display: flex; align-items: center; justify-content: space-between; padding: 16px 48px; background-color: #ffffff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06); z-index: 10; }
+    .nav-left { display: flex; align-items: center; gap: 40px; }
+    .brand-logo { display: inline-flex; align-items: center; font-size: 26px; font-weight: 800; letter-spacing: -0.5px; text-decoration: none; }
+    .magnifier-wrapper { position: relative; display: inline-flex; align-items: center; justify-content: center; margin-right: -6px; }
+    .magnifier-lens { width: 42px; height: 42px; background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.95) 0%, rgba(200, 225, 255, 0.7) 70%); border: 2.5px solid #a3b8d7; border-radius: 50%; color: #1a222e; font-size: 19px; font-weight: 800; display: flex; align-items: center; justify-content: center; z-index: 2; }
+    .magnifier-wrapper::after { content: ''; position: absolute; width: 22px; height: 8px; background: #252d3a; border-radius: 4px; bottom: 1px; right: -11px; transform: rotate(30deg); z-index: 1; }
+    .logo-text-blue { color: #2b5cb8; font-weight: 800; margin-left: 2px; z-index: 3; }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a { text-decoration: none; color: #2b5cb8; font-size: 15px; font-weight: 600; }
+    .nav-links a.active { color: #1d3c6a; font-weight: 700; }
+    .user-actions { display: flex; align-items: center; gap: 16px; }
+    .user-greeting { font-size: 14.5px; color: #64748b; font-weight: 500; }
+    .btn-about, .btn-logout { padding: 10px 22px; background-color: #f1f5f9; color: #2b5cb8; border: none; border-radius: 12px; font-size: 14.5px; font-weight: 600; text-decoration: none; cursor: pointer; }
+    .page-wrapper { max-width: 1240px; margin: 0 auto; padding: 36px 40px 60px 40px; width: 100%; flex: 1; }
+    .page-header { margin-bottom: 28px; color: #1e3a8a; }
+    .page-title { font-size: 32px; font-weight: 800; color: #1e3a8a; margin-bottom: 6px; }
+    .page-subtitle { font-size: 15.5px; color: #1e3c6a; opacity: 0.9; }
+    .editor-container { display: grid; grid-template-columns: 1.5fr 1fr; gap: 28px; align-items: start; }
+    .card { background-color: #ffffff; border-radius: 24px; padding: 36px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08); }
+    .section-title { font-size: 22px; font-weight: 700; color: #1e293b; margin-bottom: 6px; }
+    .section-subtitle { font-size: 14px; color: #64748b; margin-bottom: 28px; }
+    .form-group { margin-bottom: 22px; }
+    .form-label { display: block; font-size: 14px; font-weight: 600; color: #334155; margin-bottom: 8px; }
+    .form-input { width: 100%; padding: 12px 16px; font-size: 14.5px; border: 1.5px solid #cbd5e1; border-radius: 12px; outline: none; }
+    .form-textarea { width: 100%; min-height: 200px; padding: 16px; font-size: 14.5px; line-height: 1.6; border: 1.5px solid #cbd5e1; border-radius: 14px; outline: none; resize: vertical; }
+    .form-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 24px; }
+    .footer-help-text { font-size: 13.5px; color: #64748b; }
+    .action-buttons { display: flex; gap: 12px; }
+    .btn-reset { padding: 10px 24px; background-color: #ffffff; color: #2b5cb8; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .btn-save { padding: 10px 24px; background-color: #244376; color: #ffffff; border: none; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .tags-container { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+    .tag-badge { padding: 8px 14px; background-color: #eff6ff; color: #2563eb; border: 1px solid #dbeafe; border-radius: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+    .divider { height: 1px; background-color: #e2e8f0; margin-bottom: 28px; }
+    .guidelines-header { font-size: 16px; font-weight: 700; color: #1e293b; margin-bottom: 20px; }
+    .guideline-item { display: flex; gap: 14px; margin-bottom: 20px; }
+    .guideline-number { width: 34px; height: 34px; background-color: #eff6ff; color: #2563eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13.5px; font-weight: 700; flex-shrink: 0; }
+    .guideline-title { font-size: 14.5px; font-weight: 700; color: #1e293b; display: block; margin-bottom: 3px; }
+    .guideline-desc { font-size: 13px; color: #64748b; }
   </style>
 </head>
 <body>
 
-  <!-- Top Navigation Bar -->
   <header class="navbar">
     <div class="nav-left">
       <a href="frontpage.html" class="brand-logo">
-        <div class="magnifier-wrapper">
-          <div class="magnifier-lens">Re</div>
-        </div>
+        <div class="magnifier-wrapper"><div class="magnifier-lens">Re</div></div>
         <span class="logo-text-blue">SEARCH</span>
       </a>
-
       <nav>
         <ul class="nav-links">
           <li><a href="frontpage.html">Home</a></li>
-          <li><a href="findmentor.html">Find Mentor</a></li>
+          <li><a href="#find-mentor">Find Mentor</a></li>
           <li><a href="coldemail.html" class="active">Cold Email Format</a></li>
-          <li><a href="preferences.html">Your Preferences</a></li>
+          <li><a href="#preferences">Your Preferences</a></li>
         </ul>
       </nav>
     </div>
-
-    <!-- User Profile & Account Actions -->
     <div class="user-actions">
-      <span class="user-greeting" id="userGreeting">Hi, Yunay</span>
+      <span class="user-greeting" id="userGreeting">Hi, Guest</span>
       <a href="#about" class="btn-about">About Us</a>
       <a href="login.html" class="btn-logout" id="logoutBtn">Log Out</a>
     </div>
   </header>
 
-  <!-- Main Page Container -->
   <div class="page-wrapper">
-    <!-- Header Titles -->
     <div class="page-header">
       <h1 class="page-title">Cold Email Format</h1>
       <p class="page-subtitle">Write your own outreach template and make every introduction feel like you.</p>
     </div>
 
-    <!-- Main Grid Workspace -->
     <div class="editor-container">
-      
-      <!-- Left Card: Interactive Form -->
       <div class="card">
         <h2 class="section-title">Create your own template</h2>
         <p class="section-subtitle">Give it a name, then add your subject and message.</p>
 
-        <form id="templateForm" action="#" method="POST">
-          <!-- Template Name Field -->
+        <form id="templateForm">
           <div class="form-group">
             <label for="templateName" class="form-label">Template name</label>
-            <input 
-              type="text" 
-              id="templateName" 
-              name="templateName" 
-              class="form-input" 
-              placeholder="e.g. Research opportunity introduction"
-              required
-            >
+            <input type="text" id="templateName" class="form-input" placeholder="e.g. Research opportunity introduction" required>
           </div>
-
-          <!-- Subject Field -->
           <div class="form-group">
             <label for="subject" class="form-label">Subject</label>
-            <input 
-              type="text" 
-              id="subject" 
-              name="subject" 
-              class="form-input" 
-              placeholder="e.g. Research opportunity in [Research topic]"
-              required
-            >
+            <input type="text" id="subject" class="form-input" placeholder="e.g. Research opportunity in [Research topic]" required>
           </div>
-
-          <!-- Email Message Field -->
           <div class="form-group">
             <label for="emailMessage" class="form-label">Email message</label>
-            <textarea 
-              id="emailMessage" 
-              name="emailMessage" 
-              class="form-textarea"
-              required
-            >Dear Professor [Last name],
+            <textarea id="emailMessage" class="form-textarea" required>Dear Professor [Last name],
 
 Introduce yourself, share what interests you about their research, and explain how you would like to contribute.</textarea>
           </div>
-
-          <!-- Card Footer Actions -->
           <div class="form-footer">
             <span class="footer-help-text">Add your own details or use the fields on the right.</span>
             <div class="action-buttons">
@@ -499,12 +107,10 @@ Introduce yourself, share what interests you about their research, and explain h
         </form>
       </div>
 
-      <!-- Right Card: Personalization Tags & Checklist Guidelines -->
       <div class="card">
         <h2 class="section-title">Make it personal</h2>
         <p class="section-subtitle">Use these fields wherever you want to personalize your email.</p>
 
-        <!-- Interactive Tag Buttons -->
         <div class="tags-container">
           <button type="button" class="tag-badge" data-tag="[Student name]">[Student name]</button>
           <button type="button" class="tag-badge" data-tag="[School]">[School]</button>
@@ -514,61 +120,39 @@ Introduce yourself, share what interests you about their research, and explain h
 
         <div class="divider"></div>
 
-        <!-- Strong Email Checklist -->
         <h3 class="guidelines-header">A strong cold email has...</h3>
-        
         <div class="guideline-item">
           <div class="guideline-number">01</div>
-          <div class="guideline-content">
-            <span class="guideline-title">A clear introduction</span>
-            <span class="guideline-desc">Who you are and what you're studying.</span>
-          </div>
+          <div><span class="guideline-title">A clear introduction</span><span class="guideline-desc">Who you are and what you're studying.</span></div>
         </div>
-
         <div class="guideline-item">
           <div class="guideline-number">02</div>
-          <div class="guideline-content">
-            <span class="guideline-title">A specific connection</span>
-            <span class="guideline-desc">Why their research caught your attention.</span>
-          </div>
+          <div><span class="guideline-title">A specific connection</span><span class="guideline-desc">Why their research caught your attention.</span></div>
         </div>
-
         <div class="guideline-item">
           <div class="guideline-number">03</div>
-          <div class="guideline-content">
-            <span class="guideline-title">A simple next step</span>
-            <span class="guideline-desc">Ask to connect or discuss an opportunity.</span>
-          </div>
+          <div><span class="guideline-title">A simple next step</span><span class="guideline-desc">Ask to connect or discuss an opportunity.</span></div>
         </div>
       </div>
-
     </div>
   </div>
 
-  <!-- Interactive JavaScript -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // Retrieve logged-in user's name from localStorage
-      const userName = localStorage.getItem('currentUser') || 'Yunay';
+      const savedName = localStorage.getItem('currentUser') || 'Guest';
       const greetingElement = document.getElementById('userGreeting');
-      if (greetingElement) {
-        greetingElement.textContent = `Hi, ${userName}`;
-      }
+      if (greetingElement) greetingElement.textContent = `Hi, ${savedName}`;
 
       const emailTextarea = document.getElementById('emailMessage');
       const defaultText = `Dear Professor [Last name],\n\nIntroduce yourself, share what interests you about their research, and explain how you would like to contribute.`;
 
-      // Clickable Personalization Tag Badges
-      const tagButtons = document.querySelectorAll('.tag-badge');
-      tagButtons.forEach(btn => {
+      document.querySelectorAll('.tag-badge').forEach(btn => {
         btn.addEventListener('click', () => {
           const tag = btn.getAttribute('data-tag');
           if (emailTextarea) {
             const startPos = emailTextarea.selectionStart;
             const endPos = emailTextarea.selectionEnd;
             const currentVal = emailTextarea.value;
-            
-            // Insert tag at current cursor position
             emailTextarea.value = currentVal.substring(0, startPos) + tag + currentVal.substring(endPos);
             emailTextarea.focus();
             emailTextarea.selectionStart = startPos + tag.length;
@@ -577,25 +161,16 @@ Introduce yourself, share what interests you about their research, and explain h
         });
       });
 
-      // Reset Button Handler
-      const resetBtn = document.getElementById('resetBtn');
-      if (resetBtn) {
-        resetBtn.addEventListener('click', () => {
-          document.getElementById('templateName').value = '';
-          document.getElementById('subject').value = '';
-          emailTextarea.value = defaultText;
-        });
-      }
+      document.getElementById('resetBtn')?.addEventListener('click', () => {
+        document.getElementById('templateName').value = '';
+        document.getElementById('subject').value = '';
+        emailTextarea.value = defaultText;
+      });
 
-      // Logout Button Handler
-      const logoutBtn = document.getElementById('logoutBtn');
-      if (logoutBtn) {
-        logoutBtn.addEventListener('click', () => {
-          localStorage.removeItem('currentUser');
-        });
-      }
+      document.getElementById('logoutBtn')?.addEventListener('click', () => {
+        localStorage.removeItem('currentUser');
+      });
     });
   </script>
-
 </body>
 </html>
