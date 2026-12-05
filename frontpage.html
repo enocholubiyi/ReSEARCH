@@ -16,6 +16,7 @@
     .logo-text-blue { color: #2b5cb8; font-weight: 800; margin-left: 2px; z-index: 3; }
     .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
     .nav-links a { text-decoration: none; color: #2b5cb8; font-size: 15px; font-weight: 600; }
+    .nav-links a.active { color: #1d3c6a; font-weight: 700; }
     .user-actions { display: flex; align-items: center; gap: 16px; }
     .user-greeting { font-size: 14.5px; color: #64748b; font-weight: 500; }
     .btn-about, .btn-logout { padding: 10px 22px; background-color: #f1f5f9; color: #2b5cb8; border: none; border-radius: 12px; font-size: 14.5px; font-weight: 600; text-decoration: none; }
@@ -44,16 +45,16 @@
       </a>
       <nav>
         <ul class="nav-links">
-          <li><a href="frontpage.html">Home</a></li>
-          <li><a href="findmentors.html">Find Mentors</a></li>
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#find-mentor">Find Mentor</a></li>
           <li><a href="coldemail.html">Cold Email Format</a></li>
-          <li><a href="preferences.html">Your Preferences</a></li>
+          <li><a href="#preferences">Your Preferences</a></li>
         </ul>
       </nav>
     </div>
     <div class="user-actions">
       <span class="user-greeting" id="userGreeting">Hi, Guest</span>
-      <a href="about.html" class="btn-about">About Us</a>
+      <a href="#about" class="btn-about">About Us</a>
       <a href="login.html" class="btn-logout" id="logoutBtn">Log Out</a>
     </div>
   </header>
@@ -70,7 +71,7 @@
 
   <section class="features-section" id="tools">
     <div class="cards-grid">
-      <a href="findmentors.html" class="feature-card">
+      <a href="#find-mentor" class="feature-card">
         <div class="badge-number">01</div>
         <h2 class="card-title">Find Research Mentors and Facilities</h2>
         <p class="card-description">Explore people and institutions connected to your interests.</p>
@@ -82,7 +83,7 @@
         <p class="card-description">Build a concise, personal introduction for a potential mentor.</p>
         <span class="card-action">Open tool &rarr;</span>
       </a>
-      <a href="preferences.html" class="feature-card">
+      <a href="#preferences" class="feature-card">
         <div class="badge-number">03</div>
         <h2 class="card-title">Pick Your Preferences</h2>
         <p class="card-description">Share your location and discover opportunities close to you.</p>
