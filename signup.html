@@ -84,7 +84,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-right: -4px;
+      margin-right: -10px;
     }
 
     .magnifier-lens {
@@ -134,9 +134,9 @@
       color: #ffffff;
       font-weight: 800;
       z-index: 3;
+      margin-left: 2px;
     }
 
-    /* Tagline above heading */
     .hero-tagline {
       font-size: 13px;
       font-weight: 700;
@@ -146,7 +146,6 @@
       margin-bottom: 14px;
     }
 
-    /* Hero Text */
     .hero-heading {
       font-size: 44px;
       font-weight: 700;
@@ -182,7 +181,6 @@
       align-items: center;
     }
 
-    /* User Plus Icon Badge */
     .user-icon-container {
       width: 62px;
       height: 62px;
@@ -202,7 +200,6 @@
       fill: none;
     }
 
-    /* Card Headings */
     .card-title {
       font-size: 26px;
       font-weight: 700;
@@ -217,7 +214,6 @@
       text-align: center;
     }
 
-    /* Form Fields */
     .auth-form {
       width: 100%;
     }
@@ -255,7 +251,6 @@
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
     }
 
-    /* Role Radio Options ("I am a") */
     .role-options-label {
       text-align: center;
     }
@@ -275,7 +270,7 @@
       cursor: pointer;
       font-size: 13.5px;
       color: #374151;
-      transition: border-color 0.2s, background-color 0.2s;
+      transition: border-color 0.2s;
     }
 
     .role-option-box:hover {
@@ -290,7 +285,6 @@
       cursor: pointer;
     }
 
-    /* Submit Button */
     .submit-button {
       width: 100%;
       padding: 12px;
@@ -309,7 +303,6 @@
       background-color: #1e4ea1;
     }
 
-    /* Card Footer Link */
     .form-footer-text {
       margin-top: 16px;
       font-size: 12.5px;
@@ -354,7 +347,6 @@
     <!-- Right Section (Device Frame Card) -->
     <div class="right-section">
       <div class="device-card-frame">
-        <!-- User Plus Badge -->
         <div class="user-icon-container">
           <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
             <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
@@ -367,9 +359,8 @@
         <h2 class="card-title">Sign Up</h2>
         <p class="card-subtitle">Build your personal research network.</p>
 
-        <!-- Functional Form -->
-        <form class="auth-form" action="#" method="POST">
-          <!-- Name Field -->
+        <!-- Functional Form targeting Frontpage -->
+        <form class="auth-form" id="signupForm" action="frontpage.html" method="GET">
           <div class="field-group">
             <label for="name" class="field-label">Your name</label>
             <input 
@@ -382,7 +373,6 @@
             >
           </div>
 
-          <!-- Role Selection ("I am a") -->
           <div class="field-group">
             <label class="field-label role-options-label">I am a</label>
             <div class="role-options">
@@ -397,7 +387,6 @@
             </div>
           </div>
 
-          <!-- Email Field -->
           <div class="field-group">
             <label for="email" class="field-label">Email address</label>
             <input 
@@ -410,7 +399,6 @@
             >
           </div>
 
-          <!-- Password Field -->
           <div class="field-group">
             <label for="password" class="field-label">Password</label>
             <input 
@@ -423,16 +411,27 @@
             >
           </div>
 
-          <!-- Submit Button -->
+          <!-- Submit Button redirects to front page -->
           <button type="submit" class="submit-button">Create Your Account</button>
         </form>
 
         <div class="form-footer-text">
-          Already have an account? <a href="#">Log in</a>
+          Already have an account? <a href="login.html">Log in</a>
         </div>
       </div>
     </div>
   </div>
+
+  <script>
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const userName = document.getElementById('name').value;
+      if (userName) {
+        localStorage.setItem('currentUser', userName);
+      }
+      window.location.href = 'frontpage.html';
+    });
+  </script>
 
 </body>
 </html>
