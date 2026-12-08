@@ -2,152 +2,414 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="./base.css">
-  <link rel="stylesheet" href="./findmentors.css">
-  
-  
+  <title>Find Research Mentors and Facilities · ReSEARCH</title>
   <style>
-   a,
-   button,
-   input,
-   select,
-   h1,
-   h2,
-   h3,
-   h4,
-   h5,
-   * {
-       box-sizing: border-box;
-       margin: 0;
-       padding: 0;
-       border: none;
-       text-decoration: none;
-       background: none;
-   
-       -webkit-font-smoothing: antialiased;
-   }
-   
-   menu, ol, ul {
-       list-style-type: none;
-       margin: 0;
-       padding: 0;
-   }
-   </style>
-  <title>Find Mentors &amp; Facilities · ReSEARCH</title>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f0f6ff;
+      color: #1e293b;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Navigation Bar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 48px;
+      background-color: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      z-index: 10;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    /* Magnifying Glass Logo with Tight Spacing */
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+
+    .magnifier-wrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: -6px;
+    }
+
+    .magnifier-lens {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.95) 0%, rgba(200, 225, 255, 0.7) 70%, rgba(165, 195, 245, 0.6) 100%);
+      border: 2.5px solid #a3b8d7;
+      border-radius: 50%;
+      color: #1a222e;
+      font-size: 19px;
+      font-weight: 800;
+      z-index: 2;
+      box-shadow: inset 0 0 4px rgba(255, 255, 255, 0.9), 0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .magnifier-lens::before {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 5px;
+      width: 24px;
+      height: 12px;
+      border-radius: 50% 50% 0 0;
+      border-top: 2px solid rgba(255, 255, 255, 0.95);
+      transform: rotate(-35deg);
+      pointer-events: none;
+    }
+
+    .magnifier-wrapper::after {
+      content: '';
+      position: absolute;
+      width: 22px;
+      height: 8px;
+      background: #252d3a;
+      border-radius: 4px;
+      bottom: 1px;
+      right: -11px;
+      transform: rotate(30deg);
+      z-index: 1;
+    }
+
+    .logo-text-blue {
+      color: #2b5cb8;
+      font-weight: 800;
+      margin-left: 2px;
+      z-index: 3;
+    }
+
+    /* Main Navigation Links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #2b5cb8;
+      font-size: 15px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a.active {
+      color: #1d3c6a;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover {
+      color: #1d3c6a;
+    }
+
+    /* User Profile Actions */
+    .user-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .user-greeting {
+      font-size: 14.5px;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .btn-about, .btn-logout {
+      padding: 10px 22px;
+      background-color: #f1f5f9;
+      color: #2b5cb8;
+      border: none;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-about:hover, .btn-logout:hover {
+      background-color: #e2e8f0;
+    }
+
+    /* Main Page Wrapper */
+    .page-wrapper {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 44px 48px 60px 48px;
+      flex: 1;
+    }
+
+    /* Page Header */
+    .page-header {
+      margin-bottom: 32px;
+    }
+
+    .page-title {
+      font-size: 40px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .page-subtitle {
+      font-size: 15.5px;
+      color: #475569;
+    }
+
+    /* Two-Column Grid Layout */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.85fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.05);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Left Card: Explore Research */
+    .map-card {
+      min-height: 520px;
+    }
+
+    .map-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 32px;
+      border-bottom: 1px solid #e2e8f0;
+      gap: 16px;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .card-subtitle {
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    .btn-location {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      background-color: #2f5fb8;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s;
+    }
+
+    .btn-location:hover {
+      background-color: #244b96;
+    }
+
+    .btn-location svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      fill: none;
+    }
+
+    .map-canvas {
+      flex: 1;
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      font-size: 14.5px;
+      text-align: center;
+    }
+
+    /* Right Card: Closest Facilities */
+    .facilities-card {
+      padding: 28px 30px;
+    }
+
+    .facilities-card .card-subtitle {
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .empty-state-box {
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 18px;
+      padding: 36px 24px;
+      text-align: center;
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.55;
+      background-color: #fafcff;
+    }
+
+    @media (max-width: 960px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-  <div class="share-all-project-code-preferences">
-    <div class="body">
-      <div class="header">
-        <div class="container">
-          <div class="link-component">
-            <div class="placeholder-for-link-component-margin"></div>
-            <div class="text">
-              <div class="text2"></div>
-              <img class="re-search-1-1" src="re-search-1-10.png" />
-            </div>
-          </div>
-          <div class="navigation-main-navigation">
-            <div class="link-component2">
-              <div class="home">Home</div>
-            </div>
-            <div class="link-component2">
-              <div class="find-mentors-facilities">
-                Find Mentors &amp; Facilities
-              </div>
-            </div>
-            <div class="link-component2">
-              <div class="cold-email-format">Cold Email Format</div>
-            </div>
-            <div class="link-component2">
-              <div class="your-preferences">Your Preferences</div>
-            </div>
-          </div>
-          <div class="container2">
-            <div class="text">
-              <div class="hi-yunay">Hi, Yunay</div>
-            </div>
-            <div class="link-component3">
-              <div class="about-us">About Us</div>
-            </div>
-            <div class="button">
-              <div class="log-out">Log Out</div>
-            </div>
-          </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="frontpage.html" class="brand-logo">
+        <div class="magnifier-wrapper">
+          <div class="magnifier-lens">Re</div>
         </div>
-      </div>
-      <div class="main-content">
-        <div class="container3">
-          <div class="heading-1">
-            <div class="find-research-mentors-and-facilities">
-              Find Research Mentors and Facilities
-            </div>
-          </div>
-        </div>
-        <div class="container4">
-          <div class="container3">
-            <div class="paragraph">
-              <div class="grant-location-access-to-pin-the-closest-colleges">
-                Grant location access to pin the closest colleges and research
-                facilities on the map.
-              </div>
-            </div>
-          </div>
-          <div class="research-map-margin">
-            <div class="research-map">
-              <div class="section">
-                <div class="container5">
-                  <div class="container6">
-                    <div class="heading-2">
-                      <div class="explore-research">Explore Research</div>
-                    </div>
-                    <div class="paragraph2">
-                      <div
-                        class="location-permission-was-declined-enable-it-in-you"
-                      >
-                        Enable location in your browser to start locating
-                        researchers
-                      </div>
-                    </div>
-                  </div>
-                  <div class="button2">
-                    <img class="icon" src="icon0.svg" />
-                    <div class="use-my-location">Use my location</div>
-                  </div>
-                </div>
-                <div
-                  class="interactive-map-of-nearby-colleges-and-research-facilities"
-                ></div>
-              </div>
-              <div class="sidebar">
-                <div class="heading-2">
-                  <div class="closest-facilities">Closest Facilities</div>
-                </div>
-                <div class="paragraph3">
-                  <div class="results-are-ordered-by-straight-line-distance-from">
-                    Results are ordered by straight-line distance from your
-                    current location.
-                  </div>
-                </div>
-                <div class="container7">
-                  <div class="container8">
-                    <div
-                      class="allow-location-access-to-discover-nearby-colleges"
-                    >
-                      Allow location access to discover nearby colleges,
-                      universities, and research facilities.
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+        <span class="logo-text-blue">SEARCH</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="frontpage.html">Home</a></li>
+          <li><a href="findmentors.html" class="active">Find Mentors</a></li>
+          <li><a href="coldemail.html">Cold Email Format</a></li>
+          <li><a href="preferences.html">Your Preferences</a></li>
+        </ul>
+      </nav>
     </div>
-  </div>
-  
+
+    <div class="user-actions">
+      <span class="user-greeting" id="userGreeting">Hi, Guest</span>
+      <a href="about.html" class="btn-about">About Us</a>
+      <a href="login.html" class="btn-logout" id="logoutBtn">Log Out</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="page-wrapper">
+    <div class="page-header">
+      <h1 class="page-title">Find Research Mentors and Facilities</h1>
+      <p class="page-subtitle">Grant location access to pin the closest colleges and research facilities on the map.</p>
+    </div>
+
+    <div class="content-grid">
+      <!-- Left Card: Map / Location Explorer -->
+      <section class="card map-card">
+        <div class="map-card-header">
+          <div>
+            <h2 class="card-title">Explore Research</h2>
+            <p class="card-subtitle" id="locationStatusText">Enable location in your browser to start locating researchers</p>
+          </div>
+
+          <button type="button" class="btn-location" id="useLocationBtn">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+            <span>Use my location</span>
+          </button>
+        </div>
+
+        <div class="map-canvas" id="mapCanvas">
+          <!-- Map pins and location output appear here once location is granted -->
+        </div>
+      </section>
+
+      <!-- Right Card: Closest Facilities -->
+      <aside class="card facilities-card">
+        <h2 class="card-title">Closest Facilities</h2>
+        <p class="card-subtitle">Results are ordered by straight-line distance from your current location.</p>
+
+        <div class="empty-state-box" id="facilitiesList">
+          Allow location access to discover nearby colleges, universities, and research facilities.
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Dynamic User Greeting
+      const savedName = localStorage.getItem('currentUser') || 'Guest';
+      const greetingElement = document.getElementById('userGreeting');
+      if (greetingElement) {
+        greetingElement.textContent = `Hi, ${savedName}`;
+      }
+
+      // 2. Location Access Handler
+      const useLocationBtn = document.getElementById('useLocationBtn');
+      const locationStatusText = document.getElementById('locationStatusText');
+      const mapCanvas = document.getElementById('mapCanvas');
+      const facilitiesList = document.getElementById('facilitiesList');
+
+      useLocationBtn?.addEventListener('click', () => {
+        if (!navigator.geolocation) {
+          locationStatusText.textContent = 'Geolocation is not supported by your browser.';
+          return;
+        }
+
+        locationStatusText.textContent = 'Requesting location access...';
+
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            const { latitude, longitude } = position.coords;
+            locationStatusText.textContent = `Location enabled (${latitude.toFixed(4)}, ${longitude.toFixed(4)})`;
+            mapCanvas.textContent = `Centered near ${latitude.toFixed(4)}, ${longitude.toFixed(4)}.`;
+            facilitiesList.textContent = 'Location access granted. Ready to display nearby colleges, universities, and research facilities.';
+          },
+          () => {
+            locationStatusText.textContent = 'Location access was denied. Enable location in your browser to start locating researchers.';
+          }
+        );
+      });
+
+      // 3. Log Out Handler
+      document.getElementById('logoutBtn')?.addEventListener('click', () => {
+        localStorage.removeItem('currentUser');
+      });
+    });
+  </script>
+
 </body>
 </html>
